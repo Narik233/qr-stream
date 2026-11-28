@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sesselrentner Challenge-Zentrale</title>
+<style>
+:root{--bg:#0d0d12;--card:#17171f;--line:#2a2a36;--o:#ff7a00;--y:#ffd400;--c:#00e1ff;--g:#4cd46c;--r:#ff2b6a;--t:#eee;--m:#9a9aa8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:"Segoe UI",system-ui,sans-serif;padding:20px;max-width:1100px;margin:auto}
+h1{font-family:"Segoe UI Black",Impact,sans-serif;font-size:clamp(26px,5vw,42px);letter-spacing:1px}h1 span{color:var(--o)}
+.sub{color:var(--m);margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:18px;letter-spacing:2px;color:var(--c);margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--m);margin:12px 0 6px;letter-spacing:1px}
+input,textarea,select{width:100%;background:#0f0f16;border:1px solid var(--line);color:var(--t);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#0f0f16;color:var(--t);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px}
+.chip.on{border-color:var(--o);background:rgba(255,122,0,.15);color:var(--o)}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:16px;cursor:pointer}
+.go{background:linear-gradient(135deg,var(--o),#ff4d00);color:#111;width:100%;margin-top:16px;font-size:18px}
+.go:disabled{opacity:.5;cursor:wait}
+.dice{background:#22222e;color:var(--y);border:1px solid var(--line)}
+.cat{margin-top:16px}.cat h3{font-size:15px;margin-bottom:8px}
+.sug{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;background:#111119}
+.sug:hover{border-color:var(--c)}.sug small{color:var(--m);white-space:nowrap}
+.stars{color:var(--y)}
+.feed div{padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.feed .ok{color:var(--g)}.feed .ko{color:var(--r)}.feed .sk{color:var(--y)}
+.score{display:flex;gap:10px;margin-bottom:10px}.score div{flex:1;text-align:center;background:#111119;border-radius:12px;padding:10px}
+.score b{display:block;font-size:28px}
+.msg{margin-top:10px;font-size:14px;min-height:18px}
+.bk{display:grid;gap:8px}.bk small{display:block;font-size:11px;color:var(--o);letter-spacing:2px;margin-bottom:4px}.bk .chip{font-size:13px;padding:5px 10px}
+.hint{font-size:13px;color:var(--m);margin-top:14px;line-height:1.5}
+</style></head><body>
+<h1>🎯 SESSELRENTNER <span>CHALLENGE-ZENTRALE</span></h1>
+<p class="sub">Schickt Narik Aufgaben direkt in den Stream. Mit Zeitlimit, Punkten und null Gnade.</p>
+<div class="grid">
+<div class="panel">
+<h2>NEUE CHALLENGE</h2>
+<label>WER BIST DU?</label>
+<div class="chips" id="who"><button class="chip" data-n="Stefan">🥖 Stefan</button><button class="chip" data-n="Robin">😴 Robin</button><button class="chip" data-n="">✏️ Anderer</button></div>
+<input id="name" placeholder="Name" style="margin-top:8px;display:none">
+<label>BAUKASTEN – antippen, kombinieren, frei weiterschreiben</label>
+<div class="bk"><div><small>AKTION</small><div class="chips" id="bA"></div></div><div><small>WAS / WO</small><div class="chips" id="bB"></div></div><div><small>BEDINGUNG</small><div class="chips" id="bC"></div></div></div>
+<label>AUFGABE <span style="float:right;cursor:pointer;color:var(--c)" id="clr">leeren</span></label>
+<textarea id="txt" placeholder="Bausteine antippen, Vorschlag unten wählen oder einfach frei schreiben – alles ist editierbar …"></textarea>
+<div class="row">
+<div><label>ZEITLIMIT</label><select id="time"><option value="60">1 Minute</option><option value="120">2 Minuten</option><option value="180" selected>3 Minuten</option><option value="300">5 Minuten</option><option value="600">10 Minuten</option><option value="0">Ohne Zeitlimit</option></select></div>
+<div><label>SCHWIERIGKEIT</label><select id="pts"><option value="1">★ Rentner-leicht</option><option value="2" selected>★★ Mittel</option><option value="3">★★★ Hart</option><option value="5">★★★★★ Wahnsinn</option></select></div>
+</div>
+<label>CHAOS-ZUSATZ (optional, +1 Punkt)</label>
+<div class="chips" id="mods"></div>
+<div class="row" style="margin-top:14px"><button class="btn dice" id="dice">🎲 Zufalls-Challenge</button></div>
+<button class="btn go" id="send">ABSCHICKEN 🚀</button>
+<div class="msg" id="msg"></div>
+<h2 style="margin-top:22px">VORSCHLÄGE ZUM ANPASSEN</h2><div id="sugs"></div>
+</div>
+<div class="panel">
+<h2>LIVE-ERGEBNISSE</h2>
+<div class="score"><div><b id="sOk" style="color:var(--g)">0</b>geschafft</div><div><b id="sKo" style="color:var(--r)">0</b>verkackt</div><div><b id="sPts" style="color:var(--y)">0</b>Punkte für Narik</div></div>
+<div class="feed" id="feed"></div>
+<p class="hint">Narik hakt im Stream per Stream Deck ab: ✅ geschafft, ❌ verkackt oder ⏭ übersprungen. Läuft das Zeitlimit ab, blinkt es im Overlay rot.<br>Push aufs Handy: die App „ntfy“ installieren und das Thema <b>sesselrentner-nvbisv7y</b> abonnieren.</p>
+</div>
+</div>
+<script>
+const TOPIC='sesselrentner-nvbisv7y',URL='https://ntfy.sh/'+TOPIC;
+const S={
+"🚗 Fahrzeuge":[
+["Scanne mit der Waink-App ein Auto mit hoher Sicherheitsstufe, klau es und bring es heil in eine Garage",300,3],
+["Fahr nur mit einem Scooter quer durch Vice City – ohne einen einzigen Unfall",180,2],
+["Gewinne ein Dirtbike-Rennen",360,3],
+["Tank ein geklautes Auto an der Tankstelle voll, bevor die Polizei auftaucht",240,2],
+["Fahr mit dem Airboat durch die Sümpfe, bis du einen Alligator siehst",300,2],
+["Hol dir einen Supersportwagen und fahr damit offroad zu einem Ziel, das Stefan aussucht",300,3],
+["Rentner-Modus: an jeder roten Ampel halten, Blinker benutzen, keine Raserei",180,2],
+["Fahr 2 Minuten nur rückwärts",120,2]],
+"🚔 Polizei & Heat":[
+["Hol dir 2 Fahndungssterne und werd sie wieder los – ohne Pay 'n' Spray",120,3],
+["Überfall einen Laden und entkomm, ohne dass das Fluchtauto erkannt wird",300,4],
+["Senk den Heat durch Klamottenwechsel, bevor die Polizei dich findet",180,2],
+["Bei der Flucht trennen sich Jason und Lucia – verlier so einen Stern",240,3],
+["Raub einen Geldtransporter aus",300,3],
+["Wechsel mitten in der Verfolgungsjagd auf den Beifahrersitz und schieß die Verfolger ab",180,3]],
+"🎯 Action":[
+["Schießstand-Kurs – mit Auto-Aim aus",240,3],
+["Erledige 3 Gegner nur mit Focus-Schüssen",180,3],
+["Prügel dich im Backyard-Wrestling durch",240,2]],
+"🌴 Leonida-Freizeit":[
+["Fang einen Fisch",300,1],
+["Basketball: 3 Treffer am Stück",180,2],
+["Mach einen Fallschirmsprung und lande auf einem Dach",300,3],
+["Mini-Golf: ein Loch unter Par spielen",360,2],
+["Tauch mit Scuba-Ausrüstung bis zum Meeresboden",300,2],
+["Front-Flip vom Steg ins Wasser",60,1],
+["Jetski: einmal komplett um eine Insel",240,2],
+["Billard: versenk eine Kugel über Bande",180,2],
+["Entdeck ein wildes Tier, das Robin noch nie gesehen hat",300,1]],
+"🪑 Sesselrentner-Spezial":[
+["Finde eine Bank und setz dich 30 Sekunden hin. Rentnerpflicht.",120,1],
+["Kauf was zu essen – zu Ehren von Stefans Baguette",120,1],
+["Ruf eine RydeMe-Fahrt und lass dich irgendwohin fahren, ohne einzugreifen",300,1],
+["Poste ein Foto auf Snapmatic, das Robin wecken würde",120,1],
+["Pump im Fitnessstudio, bis man es sieht",300,2],
+["Mach einen Abstecher, ohne die Minimap zu benutzen – Minimap-Zensur an!",240,3]]};
+const BA=["Klau","Fahr","Überfall","Spring von","Finde","Gewinne","Flieh vor","Fotografier","Versenk","Park"];
+const BB=["ein Polizeiauto","einen Scooter","ein Boot","den Strand von Vice City","ein Hochhausdach","einen Juwelier","die Sümpfe","ein Rennen","ein wildes Tier","eine Tankstelle","das teuerste Auto in Sicht","Robins Lieblingsfarbe"];
+const BC=["ohne Unfall","rückwärts","ohne Minimap","im Rentner-Tempo","mit 2 Sternen am Hals","ohne Waffen","nur mit Hupe als Kommunikation","bevor Stefan sein Baguette aufhat","während Robin AFK ist","nachts","im Regen"];
+const MODS=["ohne Minimap","ohne Bremse","nur Ego-Gefühl, kein Navi","Robin sagt die Route an","im Rentner-Tempo","mit dem hässlichsten Auto","komplett ohne Waffen"];
+let who='',mod='';
+const $=id=>document.getElementById(id);
+try{who=localStorage.getItem('sr_who')||''}catch(e){}
+document.querySelectorAll('#who .chip').forEach(b=>{if(who&&b.dataset.n===who)b.classList.add('on');b.onclick=()=>{document.querySelectorAll('#who .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');who=b.dataset.n;$('name').style.display=who?'none':'block';try{localStorage.setItem('sr_who',who)}catch(e){}}});
+$('mods').innerHTML=MODS.map(m=>`<button class="chip" data-m="${m}">${m}</button>`).join('');
+document.querySelectorAll('#mods .chip').forEach(b=>b.onclick=()=>{const on=b.classList.contains('on');document.querySelectorAll('#mods .chip').forEach(x=>x.classList.remove('on'));if(!on){b.classList.add('on');mod=b.dataset.m}else mod=''});
+function chipRow(id,arr){$(id).innerHTML=arr.map(w=>`<button class="chip">${w}</button>`).join('');$(id).querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const t=$('txt');t.value=(t.value.trim()+' '+b.textContent).trim();t.focus()})}
+chipRow('bA',BA);chipRow('bB',BB);chipRow('bC',BC);$('clr').onclick=()=>{$('txt').value='';$('txt').focus()};
+const fmt=s=>s?(s>=60?Math.round(s/60)+' Min':s+' s'):'∞';
+$('sugs').innerHTML=Object.entries(S).map(([k,v])=>`<div class="cat"><h3>${k}</h3>${v.map(c=>`<div class="sug" data-t="${c[0].replace(/"/g,'&quot;')}" data-s="${c[1]}" data-p="${c[2]}"><span>${c[0]}</span><small>⏱ ${fmt(c[1])} · <span class="stars">${'★'.repeat(Math.min(c[2],5))}</span></small></div>`).join('')}</div>`).join('');
+function pick(t,s,p){$('txt').value=t;$('msg').textContent='Vorschlag übernommen – du kannst ihn noch umschreiben.';$('time').value=String(s);$('pts').value=String(p>=5?5:p>=3?3:p);window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.sug').forEach(d=>d.onclick=()=>pick(d.dataset.t,+d.dataset.s,+d.dataset.p));
+$('dice').onclick=()=>{const all=Object.values(S).flat();const c=all[Math.floor(Math.random()*all.length)];pick(c[0],c[1],c[2]);if(Math.random()<.5){const bs=document.querySelectorAll('#mods .chip');bs.forEach(x=>x.classList.remove('on'));const b=bs[Math.floor(Math.random()*bs.length)];b.classList.add('on');mod=b.dataset.m}};
+$('send').onclick=async()=>{let n=who||$('name').value.trim();let t=$('txt').value.trim();if(!n){$('msg').textContent='Erst sagen, wer du bist 😉';return}if(!t){$('msg').textContent='Ohne Aufgabe keine Challenge.';return}
+ let p=+$('pts').value+(mod?1:0),s=+$('time').value;if(mod)t+=' – '+mod;
+ const body=t+(s?' ⏱'+s:'')+' ★'+p;$('send').disabled=true;$('msg').textContent='Wird gesendet …';
+ try{const r=await fetch(URL,{method:'POST',body,headers:{'Title':n,'Tags':'dart'}});if(!r.ok)throw 0;$('msg').textContent='✅ Ist raus! Gleich im Stream.';$('txt').value='';}catch(e){$('msg').textContent='❌ Senden hat nicht geklappt. Internet okay?'}
+ $('send').disabled=false};
+// Live-Feed
+let open=[],ok=0,ko=0,pts=0;const feed=[];
+function line(cls,txt){feed.unshift(`<div class="${cls}">${txt}</div>`);if(feed.length>30)feed.pop();$('feed').innerHTML=feed.join('')}
+function esc(s){return s.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
+function parse(m){let t=(m.message||'').trim(),p=1;const pm=t.match(/★(\d+)/);if(pm)p=+pm[1];t=t.replace(/\s*⏱\d+/,'').replace(/\s*★\d+/,'');return{t,p,n:m.title||'?'}}
+function handle(m){const msg=(m.message||'').trim();
+ if(/^Challenge GESCHAFFT/i.test(msg)){const c=open.shift();ok++;if(c)pts+=c.p;line('ok','✅ Geschafft'+(c?': '+esc(c.t)+' (+'+c.p+')':''))}
+ else if(/^Challenge VERKACKT/i.test(msg)){const c=open.shift();ko++;line('ko','❌ Verkackt'+(c?': '+esc(c.t):''))}
+ else if(/^Challenge UEBERSPRUNGEN/i.test(msg)){const c=open.shift();line('sk','⏭ Übersprungen'+(c?': '+esc(c.t):''))}
+ else if(/^Neue Runde/i.test(msg)){open=[];ok=ko=pts=0;line('sk','🔄 Neue Runde gestartet')}
+ else{const c=parse(m);open.push(c);line('','🎯 '+esc(c.n)+': '+esc(c.t))}
+ $('sOk').textContent=ok;$('sKo').textContent=ko;$('sPts').textContent=pts}
+try{const es=new EventSource(URL+'/sse?since=12h');es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==='message')handle(m)}catch(x){}}}catch(e){}
+</script></body></html>

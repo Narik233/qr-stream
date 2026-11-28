@@ -55,3 +55,10 @@ for (const [src, dst] of [['cimbar-sender.html', 'sender.html'], ['cimbar-receiv
   fs.writeFileSync(path.join(cimbarOut, dst), html);
   console.log(`dist/cimbar/${dst}`);
 }
+
+// ---- Zusätzliche statische Seiten (z. B. extras/sesselrentner) unverändert mitveröffentlichen ----
+const extras = path.join(root, 'extras');
+if (fs.existsSync(extras)) {
+  fs.cpSync(extras, path.join(root, 'dist'), { recursive: true });
+  console.log('dist/ <- extras/');
+}
