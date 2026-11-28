@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:2560px;height:1440px;overflow:hidden;font-family:"Segoe UI Semibold","Segoe UI",sans-serif;color:#fff}
+.cam{position:absolute;right:40px;bottom:250px;width:440px;height:440px}
+.ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,122,0,.35),rgba(12,14,24,.85) 70%);border:4px solid rgba(255,122,0,.8);box-shadow:0 8px 30px rgba(0,0,0,.45);overflow:hidden}
+.tag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);padding:6px 18px;background:#ff7a00;color:#111;font-family:"Segoe UI Black",Impact,sans-serif;font-size:22px;letter-spacing:2px;border-radius:12px;white-space:nowrap}
+.st{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:18px;color:#ffd400;white-space:nowrap;text-shadow:0 2px 6px #000;transition:opacity .6s}
+svg{position:absolute;left:0;top:0;width:100%;height:100%}
+</style></head><body>
+<div class="cam"><div class="ring"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+<g id="all">
+ <g id="sw">
+  <ellipse cx="190" cy="400" rx="150" ry="90" fill="#4cd46c"/>
+  <ellipse cx="190" cy="410" rx="95" ry="60" fill="#bff0c8"/>
+  <rect x="150" y="230" width="90" height="140" rx="40" fill="#4cd46c"/>
+  <g id="head">
+   <g id="jaw"><rect x="150" y="205" width="185" height="50" rx="24" fill="#3fbf5f"/><rect x="160" y="208" width="160" height="12" rx="6" fill="#ff8fa3"/></g>
+   <rect x="130" y="110" width="215" height="120" rx="50" fill="#4cd46c"/>
+   <path id="smile" d="M260 205 Q300 215 330 200" stroke="#2e9a49" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <circle cx="318" cy="160" r="5" fill="#2e9a49"/>
+   <g id="eye"><circle cx="240" cy="150" r="22" fill="#fff"/><circle id="pup" cx="248" cy="152" r="11" fill="#111"/><circle cx="252" cy="147" r="4" fill="#fff"/></g>
+   <rect id="lid" x="214" y="126" width="54" height="0" rx="8" fill="#3fbf5f"/>
+   <rect id="brow" x="218" y="114" width="46" height="9" rx="4" fill="#2e9a49"/>
+   <path d="M126 122 Q215 50 335 110 L338 126 L126 130 Z" fill="#ff7a00"/>
+   <rect x="300" y="112" width="70" height="16" rx="8" fill="#ff7a00"/>
+   <circle cx="232" cy="88" r="9" fill="#ffd400"/>
+  </g>
+ </g>
+</g></svg></div><div class="st" id="st">verbinde Mikro …</div><div class="tag">🦖 NARIK-CAM</div></div>
+<script>
+const v={MouthOpen:0,X:0,Y:0,Z:0,Eye:1},s={...v};let lvl=0,ok=false,blink=0,nb=Date.now()+3000;
+function status(t,hide){st.textContent=t;st.style.opacity=1;if(hide)setTimeout(()=>st.style.opacity=0,2500)}
+async function mic(){try{const m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:false}});
+ const a=new AudioContext(),src=a.createMediaStreamSource(m),an=a.createAnalyser();an.fftSize=1024;src.connect(an);const d=new Float32Array(an.fftSize);
+ ok=true;status('Mikro aktiv',1);
+ setInterval(()=>{an.getFloatTimeDomainData(d);let q=0;for(const x of d)q+=x*x;const r=Math.sqrt(q/d.length);lvl=Math.max(0,Math.min(1,(r-0.012)*14))},30)
+}catch(e){status('Kein Mikro: '+(navigator.mediaDevices?(e.name||e):'kein Zugriff (Startoption?)'));setTimeout(mic,5000)}}
+status('verbinde Mikro …');mic();
+const L=(a,b,k)=>a+(b-a)*k;
+function f(){const t=Date.now(),talk=lvl>0.05;
+ v.MouthOpen=lvl;
+ v.X=Math.sin(t/1600)*6+(talk?Math.sin(t/180)*4:0);v.Z=Math.sin(t/2100)*4+(talk?Math.sin(t/230)*5:0);v.Y=Math.sin(t/1300)*3+(talk?Math.sin(t/150)*3:0);
+ if(t>nb){blink=t;nb=t+2500+Math.random()*3000}v.Eye=(t-blink)<160?0:1;
+ s.MouthOpen=L(s.MouthOpen,v.MouthOpen,v.MouthOpen>s.MouthOpen?.6:.25);for(const k of['X','Y','Z','Eye'])s[k]=L(s[k],v[k],.3);
+ jaw.setAttribute('transform',`rotate(${s.MouthOpen*24} 160 215)`);
+ lid.setAttribute('height',(1-s.Eye)*48);
+ brow.setAttribute('transform',`translate(0 ${-s.MouthOpen*8})`);
+ smile.setAttribute('d',`M260 205 Q300 ${215+s.MouthOpen*10} 330 200`);
+ pup.setAttribute('cx',248+s.X/30*6);
+ head.setAttribute('transform',`rotate(${-s.Z*.8} 200 230) translate(0 ${-s.Y*.6-s.MouthOpen*6})`);
+ sw.setAttribute('transform',`translate(${s.X*1.2} ${Math.sin(t/700)*2})`);
+ requestAnimationFrame(f)}f();
+</script></body></html>
