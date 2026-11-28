@@ -8,25 +8,78 @@ body{width:2560px;height:1440px;overflow:hidden;font-family:"Segoe UI Semibold",
 svg{position:absolute;left:0;top:0;width:100%;height:100%}
 </style></head><body>
 <div class="cam"><div class="ring"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-<g id="all">
- <g id="sw">
-  <ellipse cx="190" cy="400" rx="150" ry="90" fill="#4cd46c"/>
-  <ellipse cx="190" cy="410" rx="95" ry="60" fill="#bff0c8"/>
-  <rect x="150" y="230" width="90" height="140" rx="40" fill="#4cd46c"/>
-  <g id="head">
-   <g id="jaw"><rect x="150" y="205" width="185" height="50" rx="24" fill="#3fbf5f"/><rect x="160" y="208" width="160" height="12" rx="6" fill="#ff8fa3"/></g>
-   <rect x="130" y="110" width="215" height="120" rx="50" fill="#4cd46c"/>
-   <path id="smile" d="M260 205 Q300 215 330 200" stroke="#2e9a49" stroke-width="7" fill="none" stroke-linecap="round"/>
-   <circle cx="318" cy="160" r="5" fill="#2e9a49"/>
-   <g id="eye"><circle cx="240" cy="150" r="22" fill="#fff"/><circle id="pup" cx="248" cy="152" r="11" fill="#111"/><circle cx="252" cy="147" r="4" fill="#fff"/></g>
-   <rect id="lid" x="214" y="126" width="54" height="0" rx="8" fill="#3fbf5f"/>
-   <rect id="brow" x="218" y="114" width="46" height="9" rx="4" fill="#2e9a49"/>
-   <path d="M126 122 Q215 50 335 110 L338 126 L126 130 Z" fill="#ff7a00"/>
-   <rect x="300" y="112" width="70" height="16" rx="8" fill="#ff7a00"/>
-   <circle cx="232" cy="88" r="9" fill="#ffd400"/>
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6be38a"/><stop offset="1" stop-color="#34b458"/></linearGradient>
+ <linearGradient id="skinD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fbf5f"/><stop offset="1" stop-color="#22893f"/></linearGradient>
+ <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f9d8"/><stop offset="1" stop-color="#bfe8a8"/></linearGradient>
+ <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8492a"/><stop offset="1" stop-color="#6e2a17"/></linearGradient>
+ <linearGradient id="velvetL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c75a34"/><stop offset="1" stop-color="#8a3b1f"/></linearGradient>
+ <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a2e"/><stop offset="1" stop-color="#e46a00"/></linearGradient>
+ <radialGradient id="cheek" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8fa3" stop-opacity=".7"/><stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g id="chair">
+ <path d="M70 175 Q70 120 130 115 L270 115 Q330 120 330 175 L330 330 L70 330 Z" fill="url(#velvet)"/>
+ <path d="M95 175 Q98 140 135 138 L265 138 Q302 140 305 175 L305 300 L95 300 Z" fill="#8f3a1f" opacity=".55"/>
+ <g fill="#5a2111"><circle cx="140" cy="170" r="4"/><circle cx="200" cy="165" r="4"/><circle cx="260" cy="170" r="4"/><circle cx="170" cy="215" r="4"/><circle cx="230" cy="215" r="4"/></g>
+ <g stroke="#5a2111" stroke-width="2" opacity=".5" fill="none"><path d="M140 170 L170 215 L200 165 L230 215 L260 170"/></g>
+ <rect x="80" y="300" width="240" height="60" rx="22" fill="url(#velvetL)"/>
+ <rect x="35" y="235" width="70" height="135" rx="32" fill="url(#velvetL)"/>
+ <rect x="295" y="235" width="70" height="135" rx="32" fill="url(#velvetL)"/>
+ <path d="M42 250 Q70 238 98 250" stroke="#e07a50" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+ <path d="M302 250 Q330 238 358 250" stroke="#e07a50" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+ <rect x="55" y="365" width="16" height="35" rx="4" fill="#3b2412"/><rect x="329" y="365" width="16" height="35" rx="4" fill="#3b2412"/>
+</g>
+
+<path d="M120 330 Q60 345 45 300 Q38 275 60 265 Q48 300 80 312 Q100 318 125 305 Z" fill="url(#skinD)"/>
+<g id="sw">
+ 
+ <g fill="#ff7a00"><path d="M128 205 l-18 -6 l10 16 z"/><path d="M126 232 l-20 0 l14 14 z"/><path d="M130 258 l-18 6 l16 10 z"/></g>
+ 
+ <ellipse cx="200" cy="290" rx="82" ry="72" fill="url(#skin)"/>
+ <path d="M150 250 Q200 225 250 250 L245 335 Q200 355 155 335 Z" fill="url(#belly)"/>
+ <g stroke="#a3d28a" stroke-width="3" fill="none"><path d="M158 268 Q200 278 242 268"/><path d="M156 290 Q200 300 244 290"/><path d="M157 312 Q200 322 243 312"/></g>
+ <g fill="#2e9a49" opacity=".35"><circle cx="135" cy="285" r="5"/><circle cx="128" cy="305" r="3.5"/><circle cx="268" cy="290" r="5"/><circle cx="272" cy="310" r="3.5"/></g>
+ 
+ <ellipse cx="150" cy="345" rx="42" ry="26" fill="url(#skinD)"/><ellipse cx="250" cy="345" rx="42" ry="26" fill="url(#skinD)"/>
+ <path d="M120 360 Q150 385 185 368 L180 380 Q150 395 118 378 Z" fill="#2e9a49"/>
+ <path d="M215 368 Q250 385 280 360 L282 378 Q250 395 220 380 Z" fill="#2e9a49"/>
+ <g fill="#fff4d6"><path d="M122 378 l-6 8 l10 -2 z"/><path d="M140 386 l-3 9 l9 -5 z"/><path d="M262 386 l3 9 l-9 -5 z"/><path d="M278 378 l6 8 l-10 -2 z"/></g>
+ 
+ <path d="M160 255 Q150 275 172 285 L182 278 Q168 270 172 258 Z" fill="url(#skinD)"/>
+ <path d="M240 255 Q252 275 228 285 L218 278 Q232 270 228 258 Z" fill="url(#skinD)"/>
+ <g id="pad"><path d="M168 280 Q200 268 232 280 Q244 300 228 304 Q214 298 200 298 Q186 298 172 304 Q156 300 168 280 Z" fill="#f2f2f5"/><rect x="186" y="279" width="28" height="9" rx="3" fill="#20222b"/><circle cx="181" cy="287" r="4" fill="#20222b"/><circle cx="219" cy="287" r="4" fill="#20222b"/><circle cx="200" cy="294" r="2" fill="#4aa8ff"/></g>
+ 
+ <path d="M160 245 Q150 190 175 165 L235 170 Q238 215 240 250 Z" fill="url(#skin)"/>
+ <path d="M190 205 Q210 210 232 205" stroke="#34b458" stroke-width="3" fill="none" opacity=".6"/>
+ 
+ <g id="head">
+  <path d="M172 158 L336 162 Q338 184 310 196 L190 193 Z" fill="#5a1424"/>
+  <g id="jaw">
+   <path d="M168 158 L318 162 Q340 165 338 182 Q332 200 300 200 L190 196 Q166 192 168 158 Z" fill="url(#skinD)"/>
+   <path d="M178 158 L318 160 Q330 162 328 166 L188 165 Z" fill="#d9536f"/>
+   <path d="M235 162 Q262 165 300 162" stroke="#ff8fa3" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <g fill="#fffbe9"><path d="M232 164 l4 -6 l4 6z"/><path d="M262 165 l4 -6 l4 6z"/><path d="M292 166 l4 -6 l4 6z"/></g>
   </g>
+  <path d="M150 120 Q150 70 210 65 L300 75 Q352 82 352 125 Q352 158 318 165 L180 165 Q150 160 150 120 Z" fill="url(#skin)"/>
+  <g fill="#fffbe9"><path d="M246 163 l4 -8 l4 8z"/><path d="M276 164 l4 -8 l4 8z"/><path d="M306 164 l4 -8 l4 8z"/></g>
+  <path d="M170 150 Q240 158 330 152" stroke="#2e9a49" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+  <ellipse cx="335" cy="112" rx="5" ry="3.5" fill="#1f7a37"/><ellipse cx="322" cy="110" rx="4" ry="3" fill="#1f7a37"/>
+  <ellipse cx="275" cy="140" rx="18" ry="11" fill="url(#cheek)"/>
+  <g fill="#2e9a49" opacity=".35"><circle cx="190" cy="120" r="5"/><circle cx="205" cy="138" r="3.5"/><circle cx="178" cy="140" r="3"/></g>
+  <g id="eye"><ellipse cx="255" cy="108" rx="21" ry="22" fill="#fff"/><circle id="pup" cx="262" cy="110" r="11" fill="#1a1a22"/><circle cx="266" cy="104" r="4.5" fill="#fff"/><circle cx="258" cy="116" r="2" fill="#fff"/></g>
+  <rect id="lid" x="232" y="84" width="46" height="0" rx="10" fill="#3fbf5f"/>
+  <path id="brow" d="M234 82 Q256 72 278 82" stroke="#1f7a37" stroke-width="7" fill="none" stroke-linecap="round"/>
+  
+  <path d="M148 98 Q160 30 245 32 Q300 36 312 82 Z" fill="url(#cap)"/>
+  <path d="M300 74 Q340 70 372 84 Q366 96 310 92 Z" fill="#e46a00"/>
+  <path d="M180 58 Q230 40 290 62" stroke="#ffb45c" stroke-width="4" fill="none" opacity=".7"/>
+  <circle cx="240" cy="36" r="8" fill="#ffd400"/>
+  <text x="232" y="80" font-family="Segoe UI Black,Impact,sans-serif" font-size="20" fill="#fff" text-anchor="middle">SR</text>
+  <g fill="#ff7a00"><path d="M152 110 l-16 -4 l10 14 z"/><path d="M155 135 l-16 2 l12 12 z"/></g>
  </g>
-</g></svg></div><div class="st" id="st">verbinde Mikro …</div><div class="tag">🦖 NARIK-CAM</div></div>
+</g>
+</svg></div><div class="st" id="st">verbinde Mikro …</div><div class="tag">🦖 NARIK-CAM</div></div>
 <script>
 const v={MouthOpen:0,X:0,Y:0,Z:0,Eye:1},s={...v};let lvl=0,ok=false,blink=0,nb=Date.now()+3000;
 function status(t,hide){st.textContent=t;st.style.opacity=1;if(hide)setTimeout(()=>st.style.opacity=0,2500)}
@@ -42,12 +95,12 @@ function f(){const t=Date.now(),talk=lvl>0.05;
  v.X=Math.sin(t/1600)*6+(talk?Math.sin(t/180)*4:0);v.Z=Math.sin(t/2100)*4+(talk?Math.sin(t/230)*5:0);v.Y=Math.sin(t/1300)*3+(talk?Math.sin(t/150)*3:0);
  if(t>nb){blink=t;nb=t+2500+Math.random()*3000}v.Eye=(t-blink)<160?0:1;
  s.MouthOpen=L(s.MouthOpen,v.MouthOpen,v.MouthOpen>s.MouthOpen?.6:.25);for(const k of['X','Y','Z','Eye'])s[k]=L(s[k],v[k],.3);
- jaw.setAttribute('transform',`rotate(${s.MouthOpen*24} 160 215)`);
+ jaw.setAttribute('transform',`rotate(${s.MouthOpen*20} 168 160)`);
  lid.setAttribute('height',(1-s.Eye)*48);
  brow.setAttribute('transform',`translate(0 ${-s.MouthOpen*8})`);
- smile.setAttribute('d',`M260 205 Q300 ${215+s.MouthOpen*10} 330 200`);
- pup.setAttribute('cx',248+s.X/30*6);
- head.setAttribute('transform',`rotate(${-s.Z*.8} 200 230) translate(0 ${-s.Y*.6-s.MouthOpen*6})`);
- sw.setAttribute('transform',`translate(${s.X*1.2} ${Math.sin(t/700)*2})`);
+
+ pup.setAttribute('cx',262+s.X/30*5);
+ head.setAttribute('transform',`rotate(${-s.Z*.8} 205 175) translate(0 ${-s.Y*.6-s.MouthOpen*6})`);
+ sw.setAttribute('transform',`translate(${s.X*.6} ${Math.sin(t/700)*2})`);
  requestAnimationFrame(f)}f();
 </script></body></html>
